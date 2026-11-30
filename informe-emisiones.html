@@ -262,7 +262,7 @@ function informe(d, r, T){
   var formula = r.grupos.length===1
     ? fmt(g1.an,4)+' kWh/km × '+fmt(g1.n)+' neumáticos × '+fmt(g1.t.km)+' km = '+fmt(r.kwh)+' kWh/año → ÷ 9,6 kWh/l = '+fmt(r.litros)+' l → × '+fmt(COMB[g1.f.comb].co2,2)+' kg CO₂/l = '+fmtAuto(r.co2)+' t CO₂/año'
     : 'Σ (An × neumáticos × km) = '+fmt(r.kwh)+' kWh/año → ÷ 9,6 kWh/l = '+fmt(r.litros)+' l → × factor CO₂ del combustible = '+fmtAuto(r.co2)+' t CO₂/año';
-  return '<div class="hoja apaisada">'+franja()+(d.estado==='simulacion'?'<div class="marca-sim">SIMULACIÓN · EJEMPLO SIN VALOR DOCUMENTAL</div>':'')+
+  return '<div class="hoja apaisada">'+franja()+
   '<div style="flex:1;padding:8mm 13mm 6mm;display:flex;flex-direction:column;gap:4.5mm">'+
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:20px">'+
       '<img src="logo-neucae.svg" alt="NEUCAE" style="height:17mm">'+
@@ -315,7 +315,7 @@ function estudio(d, r, T){
   var real = r.grupos.some(function(g){return g.real});
   var est = d.estado==='verificado' ? 'verificado por un organismo acreditado' : (d.estado==='tramitacion' ? 'en verificación por un organismo acreditado' : 'calculado como simulación, antes de ejecutar la actuación');
 
-  var p1 = '<div class="hoja vertical est">'+franja()+(d.estado==='simulacion'?'<div class="marca-sim">SIMULACIÓN · EJEMPLO SIN VALOR DOCUMENTAL</div>':'')+
+  var p1 = '<div class="hoja vertical est">'+franja()+
   '<div style="flex:1;padding:9mm 15mm 7mm;display:flex;flex-direction:column;gap:4.5mm">'+cab(1)+
     '<div style="border-bottom:1px solid var(--linea);padding-bottom:5mm"><div class="sg" style="font-size:11.5px;font-weight:600;letter-spacing:.18em;color:#C2600F">ESTUDIO TÉCNICO DE EMISIONES EVITADAS</div>'+
       '<h1 class="sg" style="font-size:22px;line-height:1.2;margin-top:4px">Renovación de neumáticos · '+ph(d.nombre,'NOMBRE DE LA FLOTA')+'</h1>'+
@@ -338,7 +338,7 @@ function estudio(d, r, T){
       '<div class="gris">Titular del CAE</div><div>'+ph(d.comprador,'COMPRADOR DEL CAE')+', por convenio CAE</div></div></section>'+
     pie+'</div></div>';
 
-  var p2 = '<div class="hoja vertical est">'+franja()+(d.estado==='simulacion'?'<div class="marca-sim">SIMULACIÓN · EJEMPLO SIN VALOR DOCUMENTAL</div>':'')+
+  var p2 = '<div class="hoja vertical est">'+franja()+
   '<div style="flex:1;padding:9mm 15mm 7mm;display:flex;flex-direction:column;gap:4.5mm">'+cab(2)+
     '<section><h2>4. De energía a combustible y CO₂</h2>'+
       '<p style="font-size:12px;line-height:1.5">Litros = An × neumáticos × km '+(real?'(km reales declarados por el cliente donde los hay; si no, Anexo III)':'(Anexo III)')+' ÷ 9,6 kWh/l. CO₂ = litros × factor del combustible.</p>'+
