@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Informe de emisiones evitadas · NEUCAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2238;--naranja:#f68628;--verde:#4ade80;--gris:#5A6075;--linea:#D6D9E3;--suave:#F4F5F8}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#E9EBF1;font-family:Inter,system-ui,sans-serif;color:var(--navy)}
+h1,h2,h3,p{margin:0}
+.sg{font-family:'Space Grotesk',Inter,sans-serif}
+
+/* ---------- formulario ---------- */
+.app{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cab img{height:44px}
+.cab h1{font-size:24px}
+.cab p{color:var(--gris);font-size:14px;margin-top:4px}
+.panel{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;border:1px solid var(--linea)}
+.panel h2{font-size:16px;margin-bottom:12px}
+.rej{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--gris)}
+input,select{font:inherit;font-size:14px;font-weight:400;color:var(--navy);padding:9px 10px;border:1px solid #C3C8D6;border-radius:8px;background:#fff;min-height:40px}
+input:focus,select:focus{outline:2px solid var(--naranja);outline-offset:1px}
+.grupos{overflow-x:auto}
+table.g{border-collapse:collapse;width:100%;min-width:1060px;font-size:13px}
+table.g th{text-align:left;font-size:11.5px;color:var(--gris);font-weight:600;padding:6px 4px}
+table.g td{padding:4px}
+table.g input,table.g select{width:100%;min-height:36px;padding:6px 8px;font-size:13px}
+.btn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid #C3C8D6}
+.btn.peq{padding:6px 10px;min-height:36px;font-size:13px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.nota{font-size:12px;color:var(--gris);margin-top:8px;line-height:1.5}
+.resumen{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.resumen b{font-size:18px}
+
+/* ---------- páginas ---------- */
+.hojas{display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:24px;overflow-x:auto}
+.hoja{background:#fff;box-shadow:0 2px 12px rgba(30,34,56,.12);flex-shrink:0;position:relative;overflow:hidden}
+.apaisada{width:297mm;height:210mm;display:flex;flex-direction:column}
+.vertical{width:210mm;height:297mm;display:flex;flex-direction:column}
+.franja{height:3mm;display:flex;flex-shrink:0}
+.franja i{display:block}
+.marca-sim{flex-shrink:0;background:#B42318;color:#fff;font-weight:700;font-size:10px;letter-spacing:.14em;text-align:center;padding:1.2mm 0}
+.ph{border:2px dashed #9AA0B2;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gris);font-size:10.5px;line-height:1.3;padding:4px}
+.ph img{max-width:100%;max-height:100%;object-fit:contain}
+.ph.lleno{border:0;padding:0}
+.kpi{border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:3px}
+.kpi .t{font-size:12px;font-weight:600}
+.kpi .v{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;line-height:1.05}
+.kpi .s{font-size:11.5px}
+.k1{background:var(--navy);color:#fff}.k1 .t,.k1 .s{color:#C9CDDA}
+.k2{background:#EAFBF0;border:2px solid var(--verde);color:#14532D}.k2 .t,.k2 .s{color:#166534}
+.k3{background:#FFF4EA;border:2px solid var(--naranja);color:#7A3A06}.k3 .t,.k3 .s{color:#9A4A08}
+.caja{border:1px solid var(--linea);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:9px}
+.eti{font-family:'Space Grotesk',Inter,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--gris)}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.35}
+.ok svg{flex-shrink:0;margin-top:1px}
+.tabla{border:1px solid var(--linea);border-radius:10px;overflow:hidden;font-size:11.5px;width:100%;border-collapse:separate;border-spacing:0}
+.tabla th{background:var(--suave);color:var(--gris);text-align:left;font-weight:700;padding:7px 9px}
+.tabla td{padding:7px 9px;border-top:1px solid #E4E6ED;vertical-align:top}
+.tabla tr.tot td{background:var(--suave);font-weight:700;border-top:1px solid var(--linea)}
+.tabla tr.verde td{background:#EAFBF0;font-weight:700}
+.est h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:16px;margin-bottom:8px}
+.est section{display:flex;flex-direction:column;gap:8px}
+.gris{color:var(--gris)}
+
+@page informe{size:A4 landscape;margin:0}
+@page estudio{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}
+  .app>*:not(.hojas){display:none!important}
+  .app{padding:0;max-width:none}
+  .hojas{gap:0;margin:0;display:block;overflow:visible}
+  .hoja{box-shadow:none;break-after:page}
+  .apaisada{page:informe}
+  .vertical{page:estudio}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="cab">
+    <div>
+      <h1 class="sg">Informe de emisiones evitadas</h1>
+      <p>Metes los datos del cliente y de la actuación y salen el informe visual (1 página) y el estudio técnico (2 páginas), listos para guardar en PDF.</p>
+    </div>
+    <img src="logo-neucae.svg" alt="NEUCAE">
+  </div>
+
+  <div class="panel">
+    <h2>1 · Cliente</h2>
+    <div class="rej">
+      <label>Nombre de la flota<input id="f_nombre" placeholder="Transportes Ejemplo S.L."></label>
+      <label>CIF<input id="f_cif" placeholder="B00000000"></label>
+      <label>Nº de informe<input id="f_num" placeholder="INF-2026-0001"></label>
+      <label>Fecha de emisión<input id="f_fecha" type="date"></label>
+      <label>Firma (nombre de quien emite)<input id="f_firma" placeholder="Nombre y apellidos"></label>
+      <label>Logo del cliente (opcional)<input id="f_logo_cli" type="file" accept="image/*"></label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2 · Actuación: vehículos y neumáticos</h2>
+    <div class="grupos">
+      <table class="g">
+        <thead><tr>
+          <th style="width:16%">Descripción / matrículas</th><th style="width:13%">Tipo</th><th style="width:7%">Vehículos</th><th style="width:7%">Neum./veh.</th>
+          <th style="width:6%">Antes</th><th style="width:6%">Después</th><th style="width:9%">Combustible</th><th style="width:9%">Km reales/año (opc.)</th>
+          <th style="width:14%">Modelo montado</th><th style="width:9%">Nº EPREL</th><th style="width:9%">Montaje</th><th></th>
+        </tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <div class="acciones"><button class="btn sec peq" id="b_fila" type="button">+ Añadir grupo de vehículos</button></div>
+    <p class="nota">Un grupo = vehículos iguales (mismo tipo, mismo salto de clase). Si no pones km reales, se usan los km oficiales de la ficha TRA010 (Anexo III) también para el combustible.</p>
+    <div class="resumen" id="resumen"></div>
+  </div>
+
+  <div class="panel">
+    <h2>3 · Expediente CAE</h2>
+    <div class="rej">
+      <label>Estado
+        <select id="f_estado">
+          <option value="simulacion">Simulación (aún no ejecutada)</option>
+          <option value="tramitacion">En tramitación</option>
+          <option value="verificado">Verificado</option>
+        </select>
+      </label>
+      <label>Verificador<input id="f_verif" placeholder="Nombre del organismo"></label>
+      <label>Nº de dictamen<input id="f_dictamen"></label>
+      <label>Fecha del dictamen<input id="f_fdict" type="date"></label>
+      <label>Nº de expediente CAE<input id="f_exped"></label>
+      <label>Gestor (comunidad autónoma)<input id="f_gestor" placeholder="Comunidad de Madrid"></label>
+      <label>Comprador del CAE<input id="f_comprador"></label>
+      <label>Logo del comprador (con su permiso)<input id="f_logo_comp" type="file" accept="image/*"></label>
+      <label>Etiqueta UE real del neumático (imagen, opc.)<input id="f_etiqueta" type="file" accept="image/*"></label>
+    </div>
+  </div>
+
+  <div class="acciones">
+    <button class="btn pri" id="b_pdf" type="button">Guardar en PDF</button>
+    <button class="btn sec" id="b_ejemplo" type="button">Cargar ejemplo (10 camiones)</button>
+    <button class="btn sec" id="b_limpiar" type="button">Vaciar</button>
+  </div>
+  <p class="nota">«Guardar en PDF» abre la ventana de imprimir: elige <b>Guardar como PDF</b> y deja los márgenes en «Ninguno». El informe sale en horizontal y el estudio en vertical. Los logos e imágenes no salen de tu ordenador.</p>
+
+  <div class="hojas" id="hojas"></div>
+</div>
+
+<script>
+// ---- Datos oficiales: ficha TRA010 (Orden TED/845/2023) ----
+var AN = {B:{A:0.0024},C:{A:0.0053,B:0.0029},D:{A:0.0072,B:0.0048,C:0.0019},E:{A:0.0086,B:0.0062,C:0.0034,D:0.0014},
+          F:{A:0.0122,B:0.0098,C:0.0070,D:0.0050,E:0.0036},G:{A:0.0158,B:0.0134,C:0.0106,D:0.0086,E:0.0072,F:0.0036}};
+var TIPOS = { // km: Anexo III · ruedas: valor por defecto
+  turismo:{n:'Turismo',km:13073,r:4,cat:'Turismo'}, furgoneta:{n:'Furgoneta',km:15815,r:4,cat:'Furgoneta'},
+  rigido:{n:'Camión rígido',km:53508,r:6,cat:'Camión'}, articulado:{n:'Camión articulado',km:53508,r:12,cat:'Camión'},
+  autobus:{n:'Autobús',km:46607,r:6,cat:'Autobús'}};
+var KWH_L = 9.6; // Anexo II, nota al pie
+var COMB = {gasoleo:{n:'Gasóleo A',co2:2.55}, gasolina:{n:'Gasolina 95',co2:2.30}}; // kg CO2/litro, factores MITECO 2025
+var VIDA = 4; // años de vida del neumático: SOLO combustible y CO2, nunca el CAE
+
+var imgs = {cli:null, comp:null, eti:null};
+var $ = function(id){return document.getElementById(id)};
+
+function fmt(x, d){ d = d||0; var s = Math.abs(x).toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (x<0?'-':'') + s.join(','); }
+function fmtAuto(x){ return x < 100 ? fmt(x, x < 10 ? 2 : 1) : fmt(x); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+function ph(v, txt){ return v ? esc(v) : '<span class="gris">[' + txt + ']</span>'; }
+function fechaES(iso){ if(!iso) return ''; var p = iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+
+// ---------- filas ----------
+function opciones(lista, sel){ return lista.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>'}).join(''); }
+function nuevaFila(d){
+  d = d || {};
+  var tr = document.createElement('tr');
+  var tipos = Object.keys(TIPOS).map(function(k){return [k,TIPOS[k].n]});
+  var clasesA = 'BCDEFG'.split('').map(function(c){return [c,c]});
+  var clasesD = 'ABCDEF'.split('').map(function(c){return [c,c]});
+  tr.innerHTML =
+    '<td><input data-k="desc" aria-label="Descripción"></td>'+
+    '<td><select data-k="tipo" aria-label="Tipo">'+opciones(tipos, d.tipo||'rigido')+'</select></td>'+
+    '<td><input data-k="veh" type="number" min="1" aria-label="Vehículos"></td>'+
+    '<td><input data-k="rue" type="number" min="1" aria-label="Neumáticos por vehículo"></td>'+
+    '<td><select data-k="de" aria-label="Clase antes">'+opciones(clasesA, d.de||'C')+'</select></td>'+
+    '<td><select data-k="a" aria-label="Clase después">'+opciones(clasesD, d.a||'A')+'</select></td>'+
+    '<td><select data-k="comb" aria-label="Combustible">'+opciones([['gasoleo','Gasóleo'],['gasolina','Gasolina']], d.comb||'gasoleo')+'</select></td>'+
+    '<td><input data-k="km" type="number" min="0" aria-label="Km reales"></td>'+
+    '<td><input data-k="modelo" aria-label="Modelo"></td>'+
+    '<td><input data-k="eprel" aria-label="EPREL"></td>'+
+    '<td><input data-k="fmont" aria-label="Fecha de montaje" placeholder="mm/aaaa"></td>'+
+    '<td><button class="btn sec peq" type="button" aria-label="Quitar grupo">✕</button></td>';
+  ['desc','veh','rue','km','modelo','eprel','fmont'].forEach(function(k){ var el = tr.querySelector('[data-k="'+k+'"]'); if(d[k]!=null) el.value = d[k]; });
+  if(d.rue==null) tr.querySelector('[data-k="rue"]').value = TIPOS[d.tipo||'rigido'].r;
+  tr.querySelector('[data-k="tipo"]').addEventListener('change', function(e){ tr.querySelector('[data-k="rue"]').value = TIPOS[e.target.value].r; pinta(); });
+  tr.querySelector('button').addEventListener('click', function(){ tr.remove(); pinta(); });
+  tr.addEventListener('input', pinta);
+  $('filas').appendChild(tr);
+}
+function leeFilas(){
+  return Array.prototype.map.call($('filas').children, function(tr){
+    var o = {}; tr.querySelectorAll('[data-k]').forEach(function(el){ o[el.dataset.k] = el.value; }); return o;
+  });
+}
+
+// ---------- cálculo ----------
+function calcula(filas){
+  var r = {kwh:0, litros:0, co2:0, veh:0, neum:0, vehkm:0, grupos:[], porComb:{}};
+  filas.forEach(function(f){
+    var t = TIPOS[f.tipo]; var veh = +f.veh||0, rue = +f.rue||0; var n = veh*rue;
+    var an = (AN[f.de]||{})[f.a] || 0;
+    var kmF = (+f.km>0) ? +f.km : t.km;
+    var kwh = an*n*t.km;
+    var lit = an*n*kmF/KWH_L;
+    var co2 = lit*COMB[f.comb].co2/1000;
+    r.kwh += kwh; r.litros += lit; r.co2 += co2; r.veh += veh; r.neum += n; r.vehkm += veh*kmF;
+    var pc = r.porComb[f.comb] || (r.porComb[f.comb] = {litros:0, co2:0});
+    pc.litros += lit; pc.co2 += co2;
+    r.grupos.push({f:f, t:t, n:n, an:an, kmF:kmF, kwh:kwh, lit:lit, co2:co2, real:+f.km>0});
+  });
+  r.gkm = r.vehkm ? r.co2*1e6/r.vehkm : 0;
+  return r;
+}
+
+// ---------- textos según estado ----------
+function textos(d){
+  var e = d.estado;
+  return {
+    kpiT: e==='verificado' ? 'Ahorro de energía verificado' : 'Ahorro de energía (ficha TRA010)',
+    kpiS: e==='verificado' ? 'al año · Sistema CAE' : (e==='tramitacion' ? 'al año · en verificación' : 'al año · simulación'),
+    verif: e==='verificado'
+      ? '<strong>Ahorro verificado por '+ph(d.verif,'VERIFICADOR')+'</strong>, organismo acreditado por ENAC<br><span class="gris">Dictamen nº '+ph(d.dictamen,'Nº')+(d.fdict?' · '+fechaES(d.fdict):'')+'</span>'
+      : e==='tramitacion'
+        ? '<strong>En verificación'+(d.verif?' por '+esc(d.verif):'')+'</strong>, organismo acreditado por ENAC<br><span class="gris">Pendiente de dictamen</span>'
+        : '<strong>Simulación</strong>: actuación aún no ejecutada ni verificada<br><span class="gris">Cifras calculadas con la ficha oficial TRA010</span>',
+    exped: (d.exped ? '<strong>Expediente CAE nº '+esc(d.exped)+'</strong>' : '<strong>Expediente CAE</strong> '+(e==='simulacion'?'pendiente':'<span class="gris">[Nº]</span>'))
+      + (d.gestor ? ' · Gestor: '+esc(d.gestor) : '') + '<br><span class="gris">'+(d.comprador ? 'Ahorro cedido a '+esc(d.comprador) : 'Ahorro cedido al comprador del CAE')+'</span>',
+    aviso: e==='verificado'
+      ? 'El ahorro de energía está verificado; el CO₂ y el gasóleo son una estimación de NEUCAE.'
+      : 'Las cifras son una estimación de NEUCAE con la ficha oficial TRA010; el ahorro aún no está verificado.'
+  };
+}
+
+var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>';
+function franja(){ return '<div class="franja"><i style="flex:3;background:var(--navy)"></i><i style="flex:1;background:var(--naranja)"></i><i style="flex:1;background:var(--verde)"></i></div>'; }
+function img(src, txt, est){ return src ? '<div class="ph lleno" style="'+est+'"><img src="'+src+'" alt="'+txt+'"></div>' : '<div class="ph" style="'+est+'">['+txt+']</div>'; }
+
+// ---------- informe visual ----------
+function informe(d, r, T){
+  var g1 = r.grupos[0] || {f:{},t:TIPOS.rigido};
+  var mismoSalto = r.grupos.every(function(g){return g.f.de===g1.f.de && g.f.a===g1.f.a});
+  var tipos = r.grupos.map(function(g){return g.t.n.toLowerCase()}).filter(function(v,i,a){return a.indexOf(v)===i});
+  var real = r.grupos.some(function(g){return g.real});
+  var formula = r.grupos.length===1
+    ? fmt(g1.an,4)+' kWh/km × '+fmt(g1.n)+' neumáticos × '+fmt(g1.t.km)+' km = '+fmt(r.kwh)+' kWh/año → ÷ 9,6 kWh/l = '+fmt(r.litros)+' l → × '+fmt(COMB[g1.f.comb].co2,2)+' kg CO₂/l = '+fmtAuto(r.co2)+' t CO₂/año'
+    : 'Σ (An × neumáticos × km) = '+fmt(r.kwh)+' kWh/año → ÷ 9,6 kWh/l = '+fmt(r.litros)+' l → × factor CO₂ del combustible = '+fmtAuto(r.co2)+' t CO₂/año';
+  return '<div class="hoja apaisada">'+franja()+(d.estado==='simulacion'?'<div class="marca-sim">SIMULACIÓN · EJEMPLO SIN VALOR DOCUMENTAL</div>':'')+
+  '<div style="flex:1;padding:8mm 13mm 6mm;display:flex;flex-direction:column;gap:4.5mm">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:20px">'+
+      '<img src="logo-neucae.svg" alt="NEUCAE" style="height:17mm">'+
+      '<div style="display:flex;align-items:center;gap:18px">'+
+        img(imgs.comp,'LOGO DEL COMPRADOR DEL CAE','width:40mm;height:15mm')+
+        img(imgs.cli,'LOGO DEL CLIENTE','width:40mm;height:15mm')+
+        '<div style="text-align:right"><div class="sg" style="font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--gris)">INFORME Nº</div>'+
+        '<div class="sg" style="font-size:18px;font-weight:700">'+ph(d.num,'Nº')+'</div>'+
+        '<div style="font-size:11.5px;color:var(--gris)">Emitido el '+(fechaES(d.fecha)||'[FECHA]')+'</div></div>'+
+      '</div></div>'+
+    '<div><div class="sg" style="font-size:12.5px;font-weight:600;letter-spacing:.18em;color:#C2600F">INFORME DE EMISIONES EVITADAS</div>'+
+      '<h1 class="sg" style="font-size:32px;line-height:1.15;margin-top:3px">'+ph(d.nombre,'NOMBRE DE LA FLOTA')+'</h1>'+
+      '<div style="font-size:13.5px;color:var(--gris);margin-top:3px">CIF '+ph(d.cif,'CIF')+' · Renovación de los neumáticos de '+fmt(r.veh)+' vehículos a una clase superior de eficiencia energética</div></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">'+
+      '<div class="kpi k1"><div class="t">'+T.kpiT+'</div><div class="v" style="font-size:34px">'+fmtAuto(r.kwh/1000)+' MWh</div><div class="s">'+T.kpiS+'</div></div>'+
+      '<div class="kpi k2"><div class="t">CO₂ evitado al año</div><div class="v" style="font-size:34px">'+fmtAuto(r.co2)+' t</div><div class="s">estimación NEUCAE</div></div>'+
+      '<div class="kpi k2"><div class="t">CO₂ evitado en '+VIDA+' años</div><div class="v" style="font-size:34px">'+fmtAuto(r.co2*VIDA)+' t</div><div class="s">vida útil del neumático</div></div>'+
+      '<div class="kpi k3"><div class="t">Gasóleo y gasolina ahorrados</div><div class="v" style="font-size:34px">'+fmt(r.litros)+' l</div><div class="s">al año · '+fmt(r.litros*VIDA)+' l en '+VIDA+' años</div></div>'+
+    '</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1">'+
+      '<div class="caja"><div class="eti">QUÉ SE HIZO</div><div style="display:flex;gap:16px;align-items:center">'+
+        img(imgs.eti,'ETIQUETA UE REAL DEL NEUMÁTICO MONTADO','width:25mm;height:35mm;flex-shrink:0')+
+        '<div style="display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.35">'+
+          '<div><strong>'+fmt(r.neum)+' neumáticos</strong> en '+fmt(r.veh)+' vehículos ('+esc(tipos.join(', '))+')</div>'+
+          '<div>'+(mismoSalto?'Clase <strong>'+esc(g1.f.de)+' → '+esc(g1.f.a)+'</strong> en resistencia a la rodadura':'Varias clases de partida: ver estudio técnico')+'</div>'+
+          '<div class="gris">Modelo: '+(r.grupos.length===1?ph(g1.f.modelo,'MARCA Y MODELO')+' · EPREL nº '+ph(g1.f.eprel,'Nº'):'ver estudio técnico')+'</div>'+
+          '<div class="gris">Montaje: '+(r.grupos.length===1?ph(g1.f.fmont,'FECHA'):'ver estudio técnico')+'</div>'+
+        '</div></div></div>'+
+      '<div class="caja"><div class="eti">RESPALDO</div>'+
+        '<div class="ok">'+CHECK+'<div><strong>Actuación del Sistema de Certificados de Ahorro Energético</strong><br><span class="gris">Real Decreto 36/2023 · ficha TRA010 (Orden TED/845/2023)</span></div></div>'+
+        '<div class="ok">'+CHECK+'<div>'+T.verif+'</div></div>'+
+        '<div class="ok">'+CHECK+'<div>'+T.exped+'</div></div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="background:var(--suave);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:4px">'+
+      '<div class="eti">CÓMO SE CALCULA</div>'+
+      '<div style="font-size:12.5px;font-weight:600">'+formula+'</div>'+
+      '<div style="font-size:10.5px;color:var(--gris);line-height:1.4">Ahorro de energía según la ficha oficial TRA010 (Anexos II y III)'+(real?'; el combustible usa los km reales declarados por el cliente':'')+'. Conversión 9,6 kWh/l (ficha TRA010, Anexo II). CO₂: factores del MITECO 2025 (gasóleo A 2,55 kg/l · gasolina 95 2,30 kg/l). Documento informativo emitido por NEUCAE: <strong>no es un documento oficial ni un Certificado de Ahorro Energético (CAE)</strong>. '+T.aviso+' Detalle en el estudio técnico '+(d.num?esc(d.num):'')+'.</div>'+
+    '</div>'+
+  '</div></div>';
+}
+
+// ---------- estudio técnico ----------
+function estudio(d, r, T){
+  var cab = function(p){ return '<div style="display:flex;justify-content:space-between;align-items:center"><img src="logo-neucae.svg" alt="NEUCAE" style="height:13mm"><div style="font-size:10.5px;color:var(--gris);text-align:right;line-height:1.4">Estudio técnico · '+ph(d.num,'Nº')+'<br>'+(fechaES(d.fecha)||'[FECHA]')+' · Página '+p+' de 2</div></div>'; };
+  var pie = '<div style="margin-top:auto;font-size:10px;color:var(--gris);border-top:1px solid var(--linea);padding-top:8px">Documento informativo emitido por NEUCAE. No es un documento oficial ni un Certificado de Ahorro Energético (CAE).</div>';
+  var filasG = r.grupos.map(function(g){ return '<tr><td>'+ph(g.f.desc,'MATRÍCULAS')+'</td><td>'+g.t.n+'</td><td>'+fmt(+g.f.veh||0)+'</td><td>'+fmt(g.n)+'</td><td>'+esc(g.f.de)+' → '+esc(g.f.a)+'</td><td class="gris">'+ph(g.f.modelo,'MODELO')+' · '+ph(g.f.eprel,'EPREL')+'</td><td class="gris">'+ph(g.f.fmont,'FECHA')+'</td></tr>'; }).join('');
+  var filasA = r.grupos.map(function(g){ return '<tr><td>'+(g.f.desc?esc(g.f.desc):g.t.n)+'</td><td>'+fmt(g.an,4)+'</td><td>'+fmt(g.n)+'</td><td>'+fmt(g.t.km)+'</td><td><strong>'+fmt(g.kwh)+'</strong></td></tr>'; }).join('');
+  var filasC = Object.keys(r.porComb).map(function(k){ var c = r.porComb[k]; return '<tr><td>'+COMB[k].n+'</td><td>'+fmt(c.litros)+' l</td><td>'+fmt(COMB[k].co2,2)+' kg/l</td><td><strong>'+fmtAuto(c.co2)+' t</strong></td></tr>'; }).join('');
+  var real = r.grupos.some(function(g){return g.real});
+  var est = d.estado==='verificado' ? 'verificado por un organismo acreditado' : (d.estado==='tramitacion' ? 'en verificación por un organismo acreditado' : 'calculado como simulación, antes de ejecutar la actuación');
+
+  var p1 = '<div class="hoja vertical est">'+franja()+(d.estado==='simulacion'?'<div class="marca-sim">SIMULACIÓN · EJEMPLO SIN VALOR DOCUMENTAL</div>':'')+
+  '<div style="flex:1;padding:9mm 15mm 7mm;display:flex;flex-direction:column;gap:4.5mm">'+cab(1)+
+    '<div style="border-bottom:1px solid var(--linea);padding-bottom:5mm"><div class="sg" style="font-size:11.5px;font-weight:600;letter-spacing:.18em;color:#C2600F">ESTUDIO TÉCNICO DE EMISIONES EVITADAS</div>'+
+      '<h1 class="sg" style="font-size:22px;line-height:1.2;margin-top:4px">Renovación de neumáticos · '+ph(d.nombre,'NOMBRE DE LA FLOTA')+'</h1>'+
+      '<div style="font-size:12.5px;color:var(--gris);margin-top:4px">CIF '+ph(d.cif,'CIF')+' · Complementa al informe visual '+ph(d.num,'Nº')+'</div></div>'+
+    '<section><h2>Resumen</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">'+
+      '<div class="kpi k1"><div class="t">'+T.kpiT+'</div><div class="v" style="font-size:21px">'+fmtAuto(r.kwh/1000)+' MWh/año</div></div>'+
+      '<div class="kpi k2"><div class="t">CO₂ evitado (estimación)</div><div class="v" style="font-size:21px">'+fmtAuto(r.co2)+' t/año</div></div>'+
+      '<div class="kpi k3"><div class="t">Combustible ahorrado (estimación)</div><div class="v" style="font-size:21px">'+fmt(r.litros)+' l/año</div></div></div>'+
+      '<p style="font-size:12.5px;line-height:1.55">'+ph(d.nombre,'NOMBRE DE LA FLOTA')+' sustituye '+fmt(r.neum)+' neumáticos en '+fmt(r.veh)+' vehículos por otros de mejor clase de eficiencia energética. La actuación se tramita en el Sistema de Certificados de Ahorro Energético (CAE) con la ficha oficial TRA010, y su ahorro de energía está '+est+'. Este estudio explica cómo se pasa de ese ahorro a litros de combustible y toneladas de CO₂.</p></section>'+
+    '<section><h2>1. Vehículos y neumáticos</h2><table class="tabla"><thead><tr><th>Vehículos</th><th>Tipo</th><th>Nº</th><th>Neum.</th><th>Clase</th><th>Modelo montado (EPREL)</th><th>Montaje</th></tr></thead><tbody>'+filasG+
+      '<tr class="tot"><td>Total</td><td></td><td>'+fmt(r.veh)+'</td><td>'+fmt(r.neum)+'</td><td></td><td></td><td></td></tr></tbody></table></section>'+
+    '<section><h2>2. Ahorro de energía: An × N × km</h2><table class="tabla"><thead><tr><th>Grupo</th><th>An (kWh/km por neumático) · Anexo II</th><th>N (neumáticos)</th><th>km/año · Anexo III</th><th>kWh/año</th></tr></thead><tbody>'+filasA+
+      '<tr class="tot"><td>Total</td><td></td><td>'+fmt(r.neum)+'</td><td></td><td>'+fmt(r.kwh)+' kWh = '+fmtAuto(r.kwh/1000)+' MWh</td></tr></tbody></table></section>'+
+    '<section><h2>3. Trazabilidad en el Sistema CAE</h2><div style="display:grid;grid-template-columns:1fr 2fr;gap:5px 14px;font-size:12px;line-height:1.4">'+
+      '<div class="gris">Marco</div><div>Real Decreto 36/2023 · Orden TED/815/2023 · Orden TED/845/2023</div>'+
+      '<div class="gris">Ficha</div><div>TRA010 — sustitución de neumáticos por otros de mejor clase de eficiencia energética</div>'+
+      '<div class="gris">Estado</div><div>'+({simulacion:'Simulación (actuación no ejecutada)',tramitacion:'En tramitación',verificado:'Verificado'})[d.estado]+'</div>'+
+      '<div class="gris">Verificador</div><div>'+(d.verif?esc(d.verif)+', organismo acreditado por ENAC':'<span class="gris">[VERIFICADOR]</span>')+(d.dictamen?' · Dictamen nº '+esc(d.dictamen):'')+(d.fdict?' · '+fechaES(d.fdict):'')+'</div>'+
+      '<div class="gris">Expediente CAE</div><div>'+ph(d.exped,'Nº EXPEDIENTE')+(d.gestor?' · Gestor: '+esc(d.gestor):'')+'</div>'+
+      '<div class="gris">Titular del CAE</div><div>'+ph(d.comprador,'COMPRADOR DEL CAE')+', por convenio CAE</div></div></section>'+
+    pie+'</div></div>';
+
+  var p2 = '<div class="hoja vertical est">'+franja()+(d.estado==='simulacion'?'<div class="marca-sim">SIMULACIÓN · EJEMPLO SIN VALOR DOCUMENTAL</div>':'')+
+  '<div style="flex:1;padding:9mm 15mm 7mm;display:flex;flex-direction:column;gap:4.5mm">'+cab(2)+
+    '<section><h2>4. De energía a combustible y CO₂</h2>'+
+      '<p style="font-size:12px;line-height:1.5">Litros = An × neumáticos × km '+(real?'(km reales declarados por el cliente donde los hay; si no, Anexo III)':'(Anexo III)')+' ÷ 9,6 kWh/l. CO₂ = litros × factor del combustible.</p>'+
+      '<table class="tabla"><thead><tr><th>Combustible</th><th>Litros ahorrados al año</th><th>Factor CO₂ (MITECO 2025)</th><th>CO₂ evitado al año</th></tr></thead><tbody>'+filasC+
+      '<tr class="verde"><td>Total</td><td>'+fmt(r.litros)+' l</td><td></td><td>'+fmtAuto(r.co2)+' t (estimación NEUCAE)</td></tr></tbody></table></section>'+
+    '<section><h2>5. Resultados</h2><table class="tabla"><thead><tr><th>Indicador</th><th>Al año</th><th>En '+VIDA+' años</th></tr></thead><tbody>'+
+      '<tr><td>Ahorro de energía ('+(d.estado==='verificado'?'verificado, CAE':'ficha TRA010')+')</td><td><strong>'+fmtAuto(r.kwh/1000)+' MWh</strong></td><td class="gris">No aplica *</td></tr>'+
+      '<tr><td>Combustible ahorrado</td><td><strong>'+fmt(r.litros)+' l</strong></td><td><strong>'+fmt(r.litros*VIDA)+' l</strong></td></tr>'+
+      '<tr><td>CO₂ evitado, toda la flota</td><td><strong>'+fmtAuto(r.co2)+' t</strong></td><td><strong>'+fmtAuto(r.co2*VIDA)+' t</strong></td></tr>'+
+      '<tr><td>CO₂ evitado por vehículo y km</td><td><strong>'+fmt(r.gkm,1)+' g/km</strong></td><td class="gris">—</td></tr>'+
+      '</tbody></table><p style="font-size:10.5px;color:var(--gris);line-height:1.45">* El Sistema CAE certifica el ahorro de un solo año. Los '+VIDA+' años son la vida útil estimada del neumático y solo se aplican al combustible y al CO₂.</p></section>'+
+    '<section><h2>6. Para qué sirve este estudio</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;font-size:12px;line-height:1.45">'+
+      '<div class="caja" style="border-radius:10px"><div><strong>Homologación como proveedor de transporte.</strong> Prueba documentada de una medida de reducción de emisiones para los cuestionarios de sostenibilidad de los clientes cargadores.</div></div>'+
+      '<div class="caja" style="border-radius:10px"><div><strong>Huella de carbono y plan de reducción.</strong> Medida del plan de reducción del RD 214/2025, un paso hacia el sello «Reduzco» del Registro de Huella de Carbono del MITECO.</div></div>'+
+      '<div class="caja" style="border-radius:10px"><div><strong>Lean &amp; Green (AECOC).</strong> Acción que se puede incluir en el plan de reducción de emisiones de la flota.</div></div>'+
+      '<div class="caja" style="border-radius:10px"><div><strong>Licitaciones.</strong> Acredita con datos una medida concreta de eficiencia energética de la flota.</div></div></div></section>'+
+    '<section><h2>7. Supuestos y límites</h2><div style="display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.45">'+
+      '<div>• El ahorro de energía es el de la ficha oficial TRA010, con kilómetros estándar del Anexo III. No es un consumo medido en esta flota.</div>'+
+      '<div>• El factor de CO₂ es el del MITECO para la combustión del combustible.</div>'+
+      '<div>• El CAE de esta actuación es del comprador del CAE. La flota no puede presentarlo como propio.</div>'+
+      '<div>• Para la huella oficial de la flota mandan sus litros reales de combustible, que este estudio no sustituye.</div></div></section>'+
+    '<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid var(--linea);padding-top:10px">'+
+      '<div style="font-size:10px;color:var(--gris);line-height:1.45;max-width:118mm">Documento informativo emitido por NEUCAE. No es un documento oficial ni un Certificado de Ahorro Energético (CAE). Fuentes: ficha TRA010 (Orden TED/845/2023), Anexos II y III; factores de emisión del MITECO 2025.</div>'+
+      '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div style="width:48mm;border-bottom:1px solid var(--navy);height:10mm"></div><div style="font-size:10.5px;color:var(--gris)">'+ph(d.firma,'NOMBRE')+' · NEUCAE</div></div>'+
+    '</div></div></div>';
+  return p1 + p2;
+}
+
+// ---------- estado del formulario ----------
+var CAMPOS = ['nombre','cif','num','fecha','firma','estado','verif','dictamen','fdict','exped','gestor','comprador'];
+function leeDatos(){ var d = {}; CAMPOS.forEach(function(k){ d[k] = $('f_'+k).value.trim(); }); d.filas = leeFilas(); return d; }
+function ponDatos(d){
+  CAMPOS.forEach(function(k){ if(d[k]!=null) $('f_'+k).value = d[k]; });
+  $('filas').innerHTML = ''; (d.filas && d.filas.length ? d.filas : [{}]).forEach(nuevaFila);
+}
+function guarda(d){ try{ localStorage.setItem('neucae-informe-emisiones', JSON.stringify(d)); }catch(e){} }
+
+function pinta(){
+  var d = leeDatos(); var r = calcula(d.filas); var T = textos(d);
+  $('resumen').innerHTML = '<span>Energía: <b>'+fmtAuto(r.kwh/1000)+' MWh/año</b></span><span>CO₂: <b>'+fmtAuto(r.co2)+' t/año</b></span><span>Combustible: <b>'+fmt(r.litros)+' l/año</b></span><span>'+fmt(r.veh)+' vehículos · '+fmt(r.neum)+' neumáticos</span>';
+  $('hojas').innerHTML = informe(d, r, T) + estudio(d, r, T);
+  guarda(d);
+}
+
+var EJEMPLO = {nombre:'Transportes Ejemplo S.L.', cif:'B00000000', num:'INF-2026-0001', fecha:new Date().toISOString().slice(0,10), firma:'', estado:'simulacion',
+  verif:'', dictamen:'', fdict:'', exped:'', gestor:'', comprador:'',
+  filas:[{desc:'Flota de reparto', tipo:'rigido', veh:10, rue:6, de:'D', a:'A', comb:'gasoleo', km:'', modelo:'', eprel:'', fmont:''}]};
+
+function carga(){
+  var d = null;
+  var h = location.hash.match(/^#d=(.+)$/);
+  if(h){ try{ d = JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ d = null; } }
+  if(!d){ try{ d = JSON.parse(localStorage.getItem('neucae-informe-emisiones')); }catch(e){ d = null; } }
+  if(!d){ d = {fecha:new Date().toISOString().slice(0,10), estado:'simulacion', filas:[{}]}; }
+  ponDatos(d); pinta();
+}
+
+document.addEventListener('input', function(e){ if(e.target.id && e.target.id.indexOf('f_')===0 && e.target.type!=='file') pinta(); });
+document.addEventListener('change', function(e){ if(e.target.id==='f_estado') pinta(); });
+[['f_logo_cli','cli'],['f_logo_comp','comp'],['f_etiqueta','eti']].forEach(function(p){
+  $(p[0]).addEventListener('change', function(e){
+    var f = e.target.files[0]; if(!f){ imgs[p[1]] = null; pinta(); return; }
+    var lr = new FileReader(); lr.onload = function(){ imgs[p[1]] = lr.result; pinta(); }; lr.readAsDataURL(f);
+  });
+});
+$('b_fila').addEventListener('click', function(){ nuevaFila({}); pinta(); });
+$('b_pdf').addEventListener('click', function(){ window.print(); });
+$('b_ejemplo').addEventListener('click', function(){ ponDatos(EJEMPLO); pinta(); });
+$('b_limpiar').addEventListener('click', function(){ ponDatos({fecha:new Date().toISOString().slice(0,10), estado:'simulacion', filas:[{}]}); imgs = {cli:null,comp:null,eti:null}; pinta(); });
+carga();
+</script>
+</body>
+</html>
